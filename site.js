@@ -83,6 +83,14 @@ document.querySelector(".dialog-quote").addEventListener("click", () => {
   product.focus({ preventScroll: true });
 });
 
+document.querySelectorAll("[data-quote-product]").forEach((link) => {
+  link.addEventListener("click", () => {
+    const product = document.querySelector("#product");
+    product.value = link.dataset.quoteProduct;
+    product.focus({ preventScroll: true });
+  });
+});
+
 document.querySelector("#quote-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const form = event.currentTarget;

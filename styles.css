@@ -88,3 +88,10 @@ dialog button{background:transparent;color:white;border:1px solid #969d96;paddin
 .swatches li{border:1px solid var(--line);padding:.8rem}
 .swatches span{display:block;height:66px;margin-bottom:.45rem;background:var(--swatch)}
 @media(max-width:600px){.brand-layout{grid-template-columns:1fr}.brand-layout img{max-width:320px}}
+.legacy{background:#eae7e0;padding-block:clamp(3.25rem,7vw,6rem)}
+.legacy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.legacy-card{display:block;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+.legacy-card img{aspect-ratio:4/3;object-fit:cover;transition:opacity .2s ease}
+.legacy-card:hover img{opacity:.88}
+.legacy-card span{display:block;padding:.65rem .9rem;font-weight:700}
+@media(max-width:690px){.top nav{gap:1rem}.legacy-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.legacy-card span{padding-inline:.55rem;font-size:.875rem}}
