@@ -143,3 +143,28 @@ document.querySelector("#quote-form").addEventListener("submit", (event) => {
   url.searchParams.set("text", message);
   window.location.assign(url.href);
 });
+
+// Keep the native player available when JavaScript is disabled.
+document.querySelectorAll(".film-player").forEach((player) => {
+  const film = player.querySelector("video");
+  const play = player.querySelector("button");
+  film.controls = false;
+  play.hidden = false;
+  play.addEventListener("click", async () => {
+    film.controls = true;
+    play.hidden = true;
+    film.classList.add("playing");
+    try {
+      await film.play();
+    } catch {
+      play.hidden = false;
+    }
+  });
+});
+document.addEventListener("play", (event) => {
+  if (event.target instanceof HTMLVideoElement) {
+    for (const film of document.querySelectorAll("video")) {
+      if (film !== event.target) film.pause();
+    }
+  }
+}, true);
