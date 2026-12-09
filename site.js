@@ -1,6 +1,8 @@
 const products = {
   "onyx": {
-    "description": "Mexican-style lace-up glove with glossy cowhide and soft latex padding for sparring. Three raised pads along the back of the wrist guide the laces.",
+    "construction": "Glossy cowhide with soft latex padding and a lace-up cuff.",
+    "feature": "Three raised wrist pads guide the laces on this Mexican-style glove.",
+    "use": "Sparring.",
     "label": "Black / Orange / Green",
     "photos": [
       "pair",
@@ -13,7 +15,9 @@ const products = {
     ]
   },
   "orange": {
-    "description": "Cowhide glove with a bolt detail, enlarged grip bar, and angled thumb. A soft tricot lining sits inside the glove, with layers of soft latex padding across the striking surface.",
+    "construction": "Cowhide shell, soft tricot lining, and layers of soft latex padding.",
+    "feature": "An enlarged grip bar and angled thumb help the hand settle into a natural fist.",
+    "use": "Training with an emphasis on punch feedback.",
     "label": "Orange / Black",
     "photos": [
       "orange-0",
@@ -23,7 +27,9 @@ const products = {
     ]
   },
   "crimson": {
-    "description": "Glossy cowhide and soft latex padding for sparring. The wrist-lock strap wraps around the cuff to secure the fit.",
+    "construction": "Glossy cowhide shell with soft latex padding.",
+    "feature": "A wrist-lock strap wraps around the cuff for a secure fit.",
+    "use": "Sparring.",
     "label": "Red / Grey",
     "photos": [
       "crimson-0",
@@ -33,7 +39,9 @@ const products = {
     ]
   },
   "gold": {
-    "description": "Japanese-style sparring glove with a cowhide exterior, ultra-soft latex padding, and a supportive wrist.",
+    "construction": "Cowhide exterior and ultra-soft latex padding.",
+    "feature": "A supportive wrist complements the soft hand compartment on this Japanese-style glove.",
+    "use": "Sparring.",
     "label": "Blue / Yellow",
     "photos": [
       "gold-0",
@@ -43,7 +51,9 @@ const products = {
     ]
   },
   "cobalt": {
-    "description": "Thick goatskin leather with soft latex padding for sparring and mitt work. An angled cuff and EVA padding reinforce the wrist.",
+    "construction": "Thick goatskin exterior with soft latex padding.",
+    "feature": "The angled cuff has EVA reinforcement at the wrist.",
+    "use": "Sparring and mitt work.",
     "label": "Blue / Red",
     "photos": [
       "cobalt-0",
@@ -80,7 +90,9 @@ document.querySelectorAll("[data-product-id]").forEach((button) => {
     currentProduct = products[button.dataset.productId];
     video.src = "assets/" + button.dataset.productId + ".mp4";
     video.poster = "assets/" + currentProduct.photos[0] + ".jpg";
-    document.querySelector("#product-description").textContent = currentProduct.description;
+    for (const field of ["construction", "feature", "use"]) {
+      document.getElementById("product-" + field).textContent = currentProduct[field];
+    }
     showPhoto(0);
     dialog.showModal();
   });

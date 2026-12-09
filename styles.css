@@ -94,4 +94,4 @@ dialog button{background:transparent;color:white;border:1px solid #969d96;paddin
 .legacy-card:hover{border-color:var(--ink);text-decoration:underline}
 .legacy-card span{display:block;padding:.65rem .9rem;font-weight:700}
 @media(max-width:690px){.top nav{gap:1rem}.legacy-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.legacy-card span{padding-inline:.55rem;font-size:.875rem}}
-dialog [hidden]{display:none} #product-video{width:100%;height:min(52vh,560px);background:#111;object-fit:contain} #product-description{margin:.5rem .35rem}
+dialog [hidden]{display:none} #product-video{width:100%;height:min(52vh,560px);background:#111;object-fit:contain} .product-specs{margin:.75rem .35rem}.product-specs dt{font-weight:700;color:#ff8992}.product-specs dd{margin:0 0 .5rem}
