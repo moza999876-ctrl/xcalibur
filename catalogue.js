@@ -9,22 +9,32 @@ function showView(index) {
   const button = views[selected];
   const photo = button.querySelector("img");
   views.forEach((view, i) => view.setAttribute("aria-pressed", String(i === selected)));
-  for (const frame of [mainView, zoom.querySelector(".zoom-frame")]) {
-    frame.style.cssText = button.style.cssText;
-    const image = frame.querySelector("img");
-    image.src = photo.src;
-    image.alt = photo.alt;
-  }
+  mainView.style.cssText = button.style.cssText;
+  const image = mainView.querySelector("img");
+  image.srcset = photo.srcset;
+  image.src = photo.src;
+  image.alt = photo.alt;
+  if (zoom.open) loadOriginal();
   mainView.href = photo.src;
   mainView.setAttribute("aria-label", "Enlarge " + photo.alt);
   if (quote) quote.href = "../contact-us/?item=" + encodeURIComponent(button.dataset.item) + "#quote";
   zoom.querySelector("span").textContent = (selected + 1) + " / " + views.length;
 }
 
+function loadOriginal() {
+  const frame = zoom.querySelector(".zoom-frame");
+  const image = frame.querySelector("img");
+  const photo = views[selected].querySelector("img");
+  frame.style.cssText = views[selected].style.cssText;
+  image.src = photo.src;
+  image.alt = photo.alt;
+}
+
 views.forEach((button, index) => button.addEventListener("click", () => showView(index)));
 mainView.addEventListener("click", (event) => {
   if (event.ctrlKey || event.metaKey || event.shiftKey) return;
   event.preventDefault();
+  loadOriginal();
   zoom.showModal();
 });
 zoom.querySelector("#dismiss").addEventListener("click", () => zoom.close());

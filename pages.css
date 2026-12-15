@@ -1,3 +1,4 @@
+:where(img[srcset]){height:auto}
 .mast{display:flex;align-items:center;gap:1rem;justify-content:space-between;min-height:78px}
 .mast nav:not([hidden]){display:flex;align-items:center;gap:clamp(.85rem,1.8vw,2rem)}
 .mast nav a,.menu-open{font-weight:600;font-size:.9rem}
