@@ -176,7 +176,7 @@ document.querySelectorAll("[data-product-id]").forEach((button) => {
       video.src = "assets/" + id + ".mp4";
       video.poster = currentProduct.views[1].src;
     }
-    document.querySelectorAll(".film-player video").forEach((film) => film.pause());
+
     document.querySelector("#gallery-type").textContent = item.photos ? "Xcalibur Boxing" : "Studio · Design preview";
     document.querySelector("#photo-title").textContent = currentProduct.name;
     document.querySelector("#product-color").textContent = currentProduct.color;
@@ -185,6 +185,7 @@ document.querySelectorAll("[data-product-id]").forEach((button) => {
     }
     showPhoto(event.target.matches(".detail-view") ? 1 : 0);
     dialog.showModal();
+    syncFilms();
     dialog.scrollTop = 0;
   });
 });
@@ -246,36 +247,50 @@ document.querySelector("#quote-form").addEventListener("submit", (event) => {
   window.location.assign(url.href);
 });
 
-// Keep the native player available when JavaScript is disabled.
-document.querySelectorAll(".film-player").forEach((player) => {
-  const film = player.querySelector("video");
-  const play = player.querySelector("button");
-  film.controls = false;
-  play.hidden = false;
-  const resetCover = () => {
-    film.controls = false;
-    film.classList.remove("playing");
-    play.hidden = false;
-  };
-  film.addEventListener("ended", () => {
-    resetCover();
-    film.load();
-  });
-  play.addEventListener("click", async () => {
-    film.controls = true;
-    play.hidden = true;
-    film.classList.add("playing");
-    try {
-      await film.play();
-    } catch {
-      resetCover();
-    }
-  });
-});
-document.addEventListener("play", (event) => {
-  if (event.target instanceof HTMLVideoElement) {
-    for (const film of document.querySelectorAll("video")) {
-      if (film !== event.target) film.pause();
+// Muted previews can run side by side. Leave manually paused clips alone.
+const films = [...document.querySelectorAll(".film-player video")];
+const visibleFilms = new Set();
+const userPaused = new Set();
+
+function syncFilms() {
+  for (const film of films) {
+    if (!visibleFilms.has(film) || document.hidden || dialog.open) {
+      film.pause();
+    } else if (film.paused && !userPaused.has(film)) {
+      film.play().catch(() => {
+        // Native controls remain available if the browser blocks autoplay.
+      });
     }
   }
-}, true);
+}
+
+const visibility = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (entry.isIntersecting) visibleFilms.add(entry.target);
+    else visibleFilms.delete(entry.target);
+  }
+  syncFilms();
+});
+
+for (const film of films) {
+  film.muted = true;
+  film.addEventListener("playing", () => {
+    film.classList.add("playing");
+    userPaused.delete(film);
+  });
+  film.addEventListener("pause", () => {
+    if (visibleFilms.has(film) && !document.hidden && !dialog.open && film.paused) {
+      userPaused.add(film);
+    }
+  });
+  film.addEventListener("volumechange", () => {
+    if (!film.muted) {
+      for (const other of films) {
+        if (other !== film) other.muted = true;
+      }
+    }
+  });
+  visibility.observe(film);
+}
+document.addEventListener("visibilitychange", syncFilms);
+dialog.addEventListener("close", syncFilms);
