@@ -11,7 +11,10 @@ button{cursor:pointer}
 .skip:focus{transform:none}
 .shell{width:min(100% - 5rem,1320px);margin-inline:auto}
 .utility{text-align:center;padding:.5rem .4rem;background:var(--green);color:#f1f1ee;font-size:clamp(.625rem,2.8vw,.7375rem);letter-spacing:.12em;font-weight:600;text-transform:uppercase}
-.utility span{padding:0 .4rem;color:var(--red)}
+.utility{display:block}
+.utility strong{color:#ff7883;font-weight:800}
+.utility:hover{text-decoration:underline;text-underline-offset:.2em}
+.utility span{padding:0 .4rem;color:#ff7883}
 .top{min-height:77px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .wordmark{display:inline-flex;background:#0c0c0c;padding:.45rem 0}
 .wordmark-crop{position:relative;width:150px;height:23px;display:block;overflow:hidden}
@@ -85,6 +88,7 @@ dialog button:hover{background:#fff;color:#141414}
 .product-specs dd{margin:.15rem 0 0;font-size:.93rem;line-height:1.5}
 .product-specs dd+dt{margin-top:1rem}
 .dialog-quote{display:flex}
+.order-note{display:block;text-align:center;margin-top:.45rem;font-weight:600}
 @media(max-width:800px){
   dialog{max-width:min(95vw,560px)}
   .product-layout{grid-template-columns:1fr}
@@ -130,7 +134,7 @@ dialog button:hover{background:#fff;color:#141414}
 .lead-layout{display:grid;grid-template-columns:44% 56%;align-items:center;position:relative}
 .lead-copy{position:relative;z-index:1;padding-block:clamp(3rem,6vw,6.5rem)}
 .lead-copy .eyebrow{color:#fff;margin-bottom:1.35rem}
-.lead-copy h1{font-size:clamp(4.5rem,9.6vw,9rem);line-height:.88}
+.lead-copy h1{font-size:clamp(4rem,8.8vw,8rem);line-height:.88}
 .lead-copy>p:not(.eyebrow){max-width:40ch;margin:1.5rem 0 1.8rem;color:#d5d5d3;font-size:clamp(1rem,1.2vw,1.125rem)}
 .lead-screen,.make-feature figure{margin:0}
 .make-feature figcaption{font-size:.875rem;margin-top:.5rem}
@@ -163,14 +167,14 @@ dialog button:hover{background:#fff;color:#141414}
 @media(max-width:800px){
   .film-strip{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2.25rem}
   .top nav a:last-child{display:none}
-  .lead-copy h1{font-size:clamp(4rem,9.5vw,7rem)}
+  .lead-copy h1{font-size:8.8vw}
   .lead-copy p:not(.eyebrow){max-width:28ch}
   .lead-screen video:not(.playing){object-position:63% 50%}
 }
 @media(max-width:690px){
   .lead-layout,.make-feature{grid-template-columns:1fr}
   .lead-copy{padding:1.25rem 0 2.3rem}
-  .lead-copy h1{font-size:clamp(2.35rem,12.25vw,5.25rem)}
+  .lead-copy h1{font-size:clamp(2rem,11.5vw,5rem)}
   .lead-copy h1 br{display:none}
   .lead-copy .eyebrow{margin-bottom:.75rem;font-size:.675rem}
   .lead-copy>p:not(.eyebrow){margin:.95rem 0 1.2rem;max-width:44ch}
