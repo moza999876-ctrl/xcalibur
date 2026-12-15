@@ -216,13 +216,12 @@ document.querySelector(".dialog-quote").addEventListener("click", () => {
   product.focus({ preventScroll: true });
 });
 
-document.querySelectorAll("[data-quote-product]").forEach((link) => {
-  link.addEventListener("click", () => {
-    const product = document.querySelector("#product");
-    product.value = link.dataset.quoteProduct;
-    product.focus({ preventScroll: true });
-  });
-});
+// A catalogue page can refer to its featured product or a studio design.
+const requested = new URLSearchParams(location.search).get("item");
+const featured = Array.from(document.querySelectorAll("#product option[data-item]"))
+  .find(option => option.dataset.item === requested);
+const selection = featured?.value || products[requested]?.quote;
+if (selection) document.querySelector("#product").value = selection;
 
 document.querySelector("#quote-form").addEventListener("submit", (event) => {
   event.preventDefault();

@@ -1,0 +1,43 @@
+const views = Array.from(document.querySelectorAll(".view-strip button"));
+const mainView = document.querySelector(".item-image");
+const zoom = document.querySelector(".zoom");
+const quote = document.querySelector(".item-quote");
+let selected = 0;
+
+function showView(index) {
+  selected = (index + views.length) % views.length;
+  const button = views[selected];
+  const photo = button.querySelector("img");
+  views.forEach((view, i) => view.setAttribute("aria-pressed", String(i === selected)));
+  for (const frame of [mainView, zoom.querySelector(".zoom-frame")]) {
+    frame.style.cssText = button.style.cssText;
+    const image = frame.querySelector("img");
+    image.src = photo.src;
+    image.alt = photo.alt;
+  }
+  mainView.href = photo.src;
+  mainView.setAttribute("aria-label", "Enlarge " + photo.alt);
+  quote.href = "../?item=" + encodeURIComponent(button.dataset.item) + "#quote";
+  zoom.querySelector("span").textContent = (selected + 1) + " / " + views.length;
+}
+
+views.forEach((button, index) => button.addEventListener("click", () => showView(index)));
+mainView.addEventListener("click", (event) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  zoom.showModal();
+});
+zoom.querySelector("#dismiss").addEventListener("click", () => zoom.close());
+zoom.querySelector("#prev").addEventListener("click", () => showView(selected - 1));
+zoom.querySelector("#next").addEventListener("click", () => showView(selected + 1));
+zoom.addEventListener("click", (event) => {
+  if (event.target === zoom) zoom.close();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (!zoom.open && !event.target.closest(".item-gallery")) return;
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  showView(selected + (event.key === "ArrowRight" ? 1 : -1));
+  if (!zoom.open) views[selected].focus();
+});
+showView(0);

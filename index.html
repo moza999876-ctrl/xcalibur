@@ -16,15 +16,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/studio-lead.webp" as="image">
-<link rel="stylesheet" href="styles.css?v=onepair">
-<script src="site.js?v=motion1" defer></script>
+<link rel="stylesheet" href="styles.css?v=catalogue1">
+<script src="site.js?v=catalogue1" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <a class="utility" href="#quote"><strong>No minimum order</strong> <span>·</span> Get a quote</a>
 <header class="site-header" id="top"><div class="shell top">
 <a class="wordmark" href="#top" aria-label="Xcalibur home"><span class="wordmark-crop"><img src="assets/logo.jpg" alt=""></span></a>
-<nav aria-label="Main navigation"><a href="#films">Films</a><a href="#manufacturing">Manufacturing</a><a href="#studio">Studio</a><a href="#equipment">Gloves</a><a href="#custom-range">All gear</a></nav>
+<nav aria-label="Main navigation"><a href="#films">Films</a><a href="#manufacturing">Manufacturing</a><a href="#studio">Studio</a><a href="#equipment">Gloves</a><a href="#custom-range">Catalogue</a></nav>
 <a class="button primary header-cta" href="#quote">Request a quote</a>
 </div></header>
 <main id="main">
@@ -103,16 +103,34 @@
 <button class="photo" type="button" data-product-id="cobalt"><img src="assets/cobalt-0.jpg" alt="Blue / Red boxing gloves" loading="lazy"><span>Blue / Red<small>Lace-up</small></span></button>
 </div>
 </section>
-<section class="legacy" id="custom-range" aria-labelledby="legacy-title">
+<section class="range" id="custom-range" aria-labelledby="range-title">
 <div class="shell">
-<div class="section-header"><div><p class="eyebrow">Xcalibur catalog</p><h2 id="legacy-title">Custom equipment range</h2></div><p>Choose the equipment you need for your custom or private-label order.</p></div>
-<div class="legacy-grid">
-<a class="legacy-card" href="#quote" data-quote-product="Other boxing gloves"><span>Boxing gloves</span></a>
-<a class="legacy-card" href="#quote" data-quote-product="MMA gloves"><span>MMA gloves</span></a>
-<a class="legacy-card" href="#quote" data-quote-product="Focus pads"><span>Focus pads</span></a>
-<a class="legacy-card" href="#quote" data-quote-product="Punching bags"><span>Punching bags</span></a>
-<a class="legacy-card" href="#quote" data-quote-product="Combat sports apparel"><span>Combat sports apparel</span></a>
-<a class="legacy-card" href="#quote" data-quote-product="Protective gear"><span>Protective gear</span></a>
+<div class="section-header"><div><p class="eyebrow">Xcalibur catalogue</p><h2 id="range-title">Custom fight gear</h2></div><p>Explore six categories of custom equipment. Open a design preview to see the details and compare finishes.</p></div>
+<div class="range-grid">
+<a class="range-card" href="boxing-gloves/">
+  <img loading="lazy" width="1448" height="1086" src="assets/xcalibur-boxing.jpg" alt="Black Xcalibur boxing gloves with red and silver stripes">
+  <span><strong>Boxing gloves</strong><small>Lace-ups & strap closures</small></span>
+</a>
+<a class="range-card" href="mma-gloves/">
+  <img loading="lazy" width="1448" height="1086" src="assets/xcalibur-mma.jpg" alt="Athlete wearing black and silver Xcalibur MMA gloves">
+  <span><strong>MMA gloves</strong><small>Open fingers & wrist wraps</small></span>
+</a>
+<a class="range-card" href="focus-pads/">
+  <img loading="lazy" width="1448" height="1086" src="assets/xcalibur-pads.jpg" alt="Coach presenting black and red Xcalibur focus pads">
+  <span><strong>Focus pads</strong><small>Curved targets & hand pockets</small></span>
+</a>
+<a class="range-card" href="punching-bags/">
+  <img loading="lazy" width="1448" height="1086" src="assets/xcalibur-bags.jpg" alt="Black Xcalibur hanging heavy bag with white bands">
+  <span><strong>Punching bags</strong><small>Hanging heavy bag</small></span>
+</a>
+<a class="range-card" href="fightwear/">
+  <img loading="lazy" width="1448" height="1086" src="assets/xcalibur-apparel.jpg" alt="Red Xcalibur boxing shorts with black side panels">
+  <span><strong>Combat sports apparel</strong><small>Boxing shorts & team colors</small></span>
+</a>
+<a class="range-card" href="protective-gear/">
+  <img loading="lazy" width="1448" height="1086" src="assets/xcalibur-protection.jpg" alt="Black and pink Xcalibur boxing groin guard">
+  <span><strong>Protective gear</strong><small>Boxing groin guard</small></span>
+</a>
 </div>
 </div>
 </section>
@@ -123,6 +141,14 @@
 <label>Product
 <select name="product" id="product" required>
   <option value="">Choose a product</option>
+  <optgroup label="Xcalibur catalogue">
+    <option data-item="boxing-gloves">Black/red stripe boxing gloves</option>
+    <option data-item="mma-gloves">Black/silver MMA gloves</option>
+    <option data-item="focus-pads">Black/red focus pads</option>
+    <option data-item="punching-bags">Hanging heavy bag</option>
+    <option data-item="fightwear">Red/black boxing shorts</option>
+    <option data-item="protective-gear">Pink/black groin guard</option>
+  </optgroup>
   <optgroup label="Studio collection" id="studio-options"></optgroup>
   <optgroup label="Boxing glove films">
     <option>Black / Orange / Green boxing gloves</option>
