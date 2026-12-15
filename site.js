@@ -120,8 +120,6 @@ for (const card of designs) {
     ...previews[id], name, color, quote,
     views: [{ src: pair.src, alt: pair.alt }, { src: detail.src, alt: detail.alt }]
   };
-  const option = previews[id].shortName + " · " + color.replace(" / ", "/");
-  document.querySelector("#studio-options").append(new Option(option, quote));
 }
 filters.hidden = false;
 filters.addEventListener("click", (event) => {
@@ -137,6 +135,18 @@ filters.addEventListener("click", (event) => {
   }
 });
 
+const modelLinks = {
+  "onyx": "mexican-lace-up/",
+  "cobalt": "angled-wrist/",
+  "orange": "grip-training/",
+  "crimson": "wrist-lock/",
+  "gold": "soft-sparring/",
+  "wine": "quilted-lace-ups/",
+  "tan": "classic-lace-ups/",
+  "red": "strap-gloves/",
+  "mma": "open-palm-mma/",
+  "mitts": "curved-mitts/"
+};
 const video = document.querySelector("#product-video");
 const dialog = document.querySelector("#lightbox");
 let currentProduct;
@@ -165,6 +175,7 @@ document.querySelectorAll("[data-product-id]").forEach((button) => {
     const id = button.dataset.productId;
     const item = products[id];
     currentProduct = item;
+    dialog.querySelector(".model-page").href = modelLinks[id];
     if (item.photos) {
       const quote = item.label + " boxing gloves";
       currentProduct = {
@@ -214,36 +225,6 @@ document.querySelector(".dialog-quote").addEventListener("click", () => {
   product.value = currentProduct.quote;
   dialog.close();
   product.focus({ preventScroll: true });
-});
-
-// A catalogue page can refer to its featured product or a studio design.
-const requested = new URLSearchParams(location.search).get("item");
-const featured = Array.from(document.querySelectorAll("#product option[data-item]"))
-  .find(option => option.dataset.item === requested);
-const selection = featured?.value || products[requested]?.quote;
-if (selection) document.querySelector("#product").value = selection;
-
-document.querySelector("#quote-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const fields = new FormData(form);
-  const details = String(fields.get("text")).trim();
-  const notes = form.elements.namedItem("text");
-  if (!details) {
-    notes.value = "";
-    notes.reportValidity();
-    return;
-  }
-  const quantity = fields.get("quantity");
-  const message = [
-    "Hello Xcalibur, I'd like a quote.",
-    `Product: ${fields.get("product")}`,
-    quantity ? `Estimated quantity: ${quantity}` : "",
-    `Project details: ${details}`
-  ].filter(Boolean).join("\n");
-  const url = new URL(form.action);
-  url.searchParams.set("text", message);
-  window.location.assign(url.href);
 });
 
 // Muted previews can run side by side. Leave manually paused clips alone.

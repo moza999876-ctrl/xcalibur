@@ -17,7 +17,7 @@ function showView(index) {
   }
   mainView.href = photo.src;
   mainView.setAttribute("aria-label", "Enlarge " + photo.alt);
-  quote.href = "../?item=" + encodeURIComponent(button.dataset.item) + "#quote";
+  if (quote) quote.href = "../contact-us/?item=" + encodeURIComponent(button.dataset.item) + "#quote";
   zoom.querySelector("span").textContent = (selected + 1) + " / " + views.length;
 }
 
@@ -40,4 +40,6 @@ document.addEventListener("keydown", (event) => {
   showView(selected + (event.key === "ArrowRight" ? 1 : -1));
   if (!zoom.open) views[selected].focus();
 });
-showView(0);
+// When the pair is already shown above the gallery, open on the detail photo.
+const leadImage = document.querySelector(".model img");
+showView(leadImage && leadImage.src === mainView.href && views.length > 1 ? 1 : 0);
